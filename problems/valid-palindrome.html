@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>125. Valid Palindrome - LeetCode 學習平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; line-height: 1.8; color: #334155; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 40px; border-radius: 16px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .back-btn { display: inline-block; color: white; text-decoration: none; background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 8px; margin-bottom: 20px; transition: all 0.3s; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .problem-title { font-size: 2.5em; font-weight: 800; margin-bottom: 15px; }
+        .difficulty { display: inline-block; background: rgba(255,255,255,0.3); padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.9em; }
+        .content-section { background: white; padding: 40px; border-radius: 16px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .section-title { font-size: 1.8em; color: #1e293b; margin-bottom: 25px; font-weight: 700; padding-bottom: 10px; border-bottom: 3px solid #10b981; }
+        .description { font-size: 1.1em; line-height: 1.9; color: #475569; margin-bottom: 20px; }
+        .example-box { background: #f0fdf4; border-left: 4px solid #10b981; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .example-title { font-weight: 700; color: #059669; margin-bottom: 10px; font-size: 1.1em; }
+        .approach-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 25px; border-radius: 8px; margin: 25px 0; }
+        .approach-title { font-weight: 700; color: #1e40af; margin-bottom: 15px; font-size: 1.3em; }
+        .complexity-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .complexity-item { margin: 10px 0; font-weight: 600; color: #92400e; }
+        .language-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { padding: 12px 28px; border: 2px solid #10b981; background: white; color: #10b981; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 1em; }
+        .tab-btn:hover { background: #f0fdf4; }
+        .tab-btn.active { background: #10b981; color: white; }
+        .code-container { display: none; margin-top: 20px; }
+        .code-container.active { display: block; }
+        pre { background: #282c34 !important; padding: 25px !important; border-radius: 12px; overflow-x: auto; margin: 0; }
+        code { font-family: 'Fira Code', 'Consolas', monospace; font-size: 0.95em; line-height: 1.6; }
+        ol, ul { margin-left: 30px; margin-top: 15px; }
+        li { margin: 12px 0; line-height: 1.8; }
+        strong { color: #1e293b; font-weight: 700; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header { padding: 25px; }
+            .problem-title { font-size: 1.8em; }
+            .content-section { padding: 25px; }
+            .tab-btn { padding: 10px 20px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../index.html" class="back-btn">← 返回題目列表</a>
+            <div class="problem-title">125. Valid Palindrome</div>
+            <span class="difficulty">Easy</span>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">題目描述</h2>
+            <div class="description">
+                <p>給定一個字串 <code>s</code>，判斷它是否為回文字串（palindrome）。只考慮字母和數字字符，忽略字母的大小寫。</p>
+                <p style="margin-top: 15px;">回文字串是指正著讀和反著讀都一樣的字串。</p>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">範例 1:</div>
+                <pre><code>輸入: s = "A man, a plan, a canal: Panama"
+輸出: true
+解釋: "amanaplanacanalpanama" 是回文</code></pre>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">範例 2:</div>
+                <pre><code>輸入: s = "race a car"
+輸出: false
+解釋: "raceacar" 不是回文</code></pre>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">範例 3:</div>
+                <pre><code>輸入: s = " "
+輸出: true
+解釋: 空字串（移除非字母數字字符後）被視為回文</code></pre>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">解題思路</h2>
+            
+            <div class="approach-box">
+                <div class="approach-title">方法：雙指標（Two Pointers）</div>
+                <p>使用兩個指標，一個從字串開頭開始，一個從字串結尾開始，向中間移動並比較字符。</p>
+                
+                <p style="margin-top: 15px;"><strong>核心思想：</strong></p>
+                <p>回文字串的特性是從兩端往中間讀取時，對應位置的字符應該相同。使用雙指標可以在 O(n) 時間內完成檢查。</p>
+                
+                <p style="margin-top: 15px;"><strong>步驟：</strong></p>
+                <ol>
+                    <li>初始化兩個指標：left 指向字串開頭，right 指向字串結尾</li>
+                    <li>當 left < right 時，循環執行：
+                        <ul>
+                            <li>如果 s[left] 不是字母或數字，left 向右移動</li>
+                            <li>如果 s[right] 不是字母或數字，right 向左移動</li>
+                            <li>比較 s[left] 和 s[right]（忽略大小寫）：
+                                <ul>
+                                    <li>如果不相同，返回 false</li>
+                                    <li>如果相同，left 右移，right 左移</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>如果循環正常結束，返回 true</li>
+                </ol>
+                
+                <p style="margin-top: 15px;"><strong>為什麼使用雙指標：</strong></p>
+                <ul>
+                    <li>只需遍歷字串一次，不需要額外建立新字串</li>
+                    <li>空間複雜度為 O(1)</li>
+                    <li>可以提前終止（遇到不匹配時）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">程式碼實現</h2>
+            
+            <div class="language-tabs">
+                <button class="tab-btn active" onclick="showLanguage('python')">Python</button>
+                <button class="tab-btn" onclick="showLanguage('cpp')">C++</button>
+                <button class="tab-btn" onclick="showLanguage('java')">Java</button>
+            </div>
+
+            <div id="python" class="code-container active">
+                <pre><code class="language-python">class Solution:
+    def isPalindrome(self, s: str) -> bool:
+        """
+        使用雙指標檢查回文
+        時間複雜度: O(n)
+        空間複雜度: O(1)
+        """
+        # 初始化左右指標
+        left, right = 0, len(s) - 1
+        
+        while left < right:
+            # 跳過非字母數字字符（左指標）
+            while left < right and not s[left].isalnum():
+                left += 1
+            
+            # 跳過非字母數字字符（右指標）
+            while left < right and not s[right].isalnum():
+                right -= 1
+            
+            # 比較字符（忽略大小寫）
+            if s[left].lower() != s[right].lower():
+                return False
+            
+            # 移動指標
+            left += 1
+            right -= 1
+        
+        return True</code></pre>
+            </div>
+
+            <div id="cpp" class="code-container">
+                <pre><code class="language-cpp">#include &lt;string&gt;
+#include &lt;cctype&gt;
+
+class Solution {
+public:
+    /**
+     * 使用雙指標檢查回文
+     * 時間複雜度: O(n)
+     * 空間複雜度: O(1)
+     */
+    bool isPalindrome(std::string s) {
+        int left = 0, right = s.length() - 1;
+        
+        while (left < right) {
+            // 跳過非字母數字字符（左指標）
+            while (left < right && !isalnum(s[left])) {
+                left++;
+            }
+            
+            // 跳過非字母數字字符（右指標）
+            while (left < right && !isalnum(s[right])) {
+                right--;
+            }
+            
+            // 比較字符（轉換為小寫）
+            if (tolower(s[left]) != tolower(s[right])) {
+                return false;
+            }
+            
+            // 移動指標
+            left++;
+            right--;
+        }
+        
+        return true;
+    }
+};</code></pre>
+            </div>
+
+            <div id="java" class="code-container">
+                <pre><code class="language-java">class Solution {
+    /**
+     * 使用雙指標檢查回文
+     * 時間複雜度: O(n)
+     * 空間複雜度: O(1)
+     */
+    public boolean isPalindrome(String s) {
+        int left = 0, right = s.length() - 1;
+        
+        while (left < right) {
+            // 跳過非字母數字字符（左指標）
+            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) {
+                left++;
+            }
+            
+            // 跳過非字母數字字符（右指標）
+            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) {
+                right--;
+            }
+            
+            // 比較字符（轉換為小寫）
+            if (Character.toLowerCase(s.charAt(left)) != 
+                Character.toLowerCase(s.charAt(right))) {
+                return false;
+            }
+            
+            // 移動指標
+            left++;
+            right--;
+        }
+        
+        return true;
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">複雜度分析</h2>
+            <div class="complexity-box">
+                <div class="complexity-item">時間複雜度: O(n)</div>
+                <p style="color: #78716c; margin: 10px 0;">
+                    每個字符最多被訪問一次，其中 n 是字串的長度。
+                </p>
+                
+                <div class="complexity-item" style="margin-top: 20px;">空間複雜度: O(1)</div>
+                <p style="color: #78716c; margin: 10px 0;">
+                    只使用了常數額外空間（兩個指標變數）。
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">重點提示</h2>
+            <div class="complexity-box">
+                <ul>
+                    <li><strong>雙指標模式：</strong>這是處理回文問題的經典模式，適用於陣列和字串</li>
+                    <li><strong>字符判斷：</strong>Python 使用 isalnum()，C++ 使用 isalnum()，Java 使用 Character.isLetterOrDigit()</li>
+                    <li><strong>大小寫轉換：</strong>統一轉換為小寫進行比較，避免大小寫差異</li>
+                    <li><strong>邊界條件：</strong>注意處理空字串和只有非字母數字字符的情況</li>
+                    <li><strong>提前終止：</strong>一旦發現不匹配就可以立即返回 false，不需要繼續檢查</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        hljs.highlightAll();
+        
+        function showLanguage(lang) {
+            document.querySelectorAll('.code-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(lang).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

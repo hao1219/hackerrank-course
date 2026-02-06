@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. Longest Substring Without Repeating Characters - LeetCode 學習平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; line-height: 1.8; color: #334155; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; padding: 40px; border-radius: 16px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .back-btn { display: inline-block; color: white; text-decoration: none; background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 8px; margin-bottom: 20px; transition: all 0.3s; }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .problem-title { font-size: 2.5em; font-weight: 800; margin-bottom: 15px; }
+        .difficulty { display: inline-block; background: rgba(255,255,255,0.3); padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.9em; }
+        .content-section { background: white; padding: 40px; border-radius: 16px; margin-bottom: 25px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .section-title { font-size: 1.8em; color: #1e293b; margin-bottom: 25px; font-weight: 700; padding-bottom: 10px; border-bottom: 3px solid #f59e0b; }
+        .description { font-size: 1.1em; line-height: 1.9; color: #475569; margin-bottom: 20px; }
+        .example-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .example-title { font-weight: 700; color: #d97706; margin-bottom: 10px; font-size: 1.1em; }
+        .approach-box { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 25px; border-radius: 8px; margin: 25px 0; }
+        .approach-title { font-weight: 700; color: #1e40af; margin-bottom: 15px; font-size: 1.3em; }
+        .complexity-box { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .complexity-item { margin: 10px 0; font-weight: 600; color: #92400e; }
+        .language-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { padding: 12px 28px; border: 2px solid #f59e0b; background: white; color: #f59e0b; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 1em; }
+        .tab-btn:hover { background: #fffbeb; }
+        .tab-btn.active { background: #f59e0b; color: white; }
+        .code-container { display: none; margin-top: 20px; }
+        .code-container.active { display: block; }
+        pre { background: #282c34 !important; padding: 25px !important; border-radius: 12px; overflow-x: auto; margin: 0; }
+        code { font-family: 'Fira Code', 'Consolas', monospace; font-size: 0.95em; line-height: 1.6; }
+        ol, ul { margin-left: 30px; margin-top: 15px; }
+        li { margin: 12px 0; line-height: 1.8; }
+        strong { color: #1e293b; font-weight: 700; }
+        .visual-box { background: #f0f9ff; border: 2px solid #3b82f6; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header { padding: 25px; }
+            .problem-title { font-size: 1.8em; }
+            .content-section { padding: 25px; }
+            .tab-btn { padding: 10px 20px; font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../index.html" class="back-btn">← 返回題目列表</a>
+            <div class="problem-title">3. Longest Substring Without Repeating Characters</div>
+            <span class="difficulty">Medium</span>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">題目描述</h2>
+            <div class="description">
+                <p>給定一個字串 <code>s</code>，請找出其中不含有重複字符的最長子字串的長度。</p>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">範例 1:</div>
+                <pre><code>輸入: s = "abcabcbb"
+輸出: 3
+解釋: 因為無重複字符的最長子字串是 "abc"，所以其長度為 3</code></pre>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">範例 2:</div>
+                <pre><code>輸入: s = "bbbbb"
+輸出: 1
+解釋: 因為無重複字符的最長子字串是 "b"，所以其長度為 1</code></pre>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">範例 3:</div>
+                <pre><code>輸入: s = "pwwkew"
+輸出: 3
+解釋: 因為無重複字符的最長子字串是 "wke"，所以其長度為 3
+     請注意，你的答案必須是子字串的長度，"pwke" 是一個子序列，不是子字串</code></pre>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">解題思路</h2>
+            
+            <div class="approach-box">
+                <div class="approach-title">方法：滑動視窗（Sliding Window）+ 雜湊表</div>
+                <p>使用滑動視窗維護一個不含重複字符的子字串，同時使用雜湊表記錄每個字符最後出現的位置。</p>
+                
+                <p style="margin-top: 15px;"><strong>核心思想：</strong></p>
+                <p>維護一個視窗 [left, right]，視窗內的子字串不包含重複字符。當遇到重複字符時，移動 left 指標跳過重複字符。</p>
+                
+                <p style="margin-top: 15px;"><strong>步驟：</strong></p>
+                <ol>
+                    <li>初始化 left 指標為 0，max_length 為 0</li>
+                    <li>使用雜湊表 char_index 記錄每個字符最後出現的索引</li>
+                    <li>用 right 指標遍歷字串：
+                        <ul>
+                            <li>如果當前字符已在視窗中（char_index[s[right]] >= left）：
+                                <ul>
+                                    <li>將 left 移動到重複字符的下一個位置</li>
+                                </ul>
+                            </li>
+                            <li>更新當前字符的索引</li>
+                            <li>更新最大長度：max_length = max(max_length, right - left + 1)</li>
+                        </ul>
+                    </li>
+                    <li>返回 max_length</li>
+                </ol>
+                
+                <div class="visual-box">
+                    <p><strong>視覺化範例：s = "abcabcbb"</strong></p>
+                    <pre style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;"><code>步驟 1: "a"bcabcbb    [left=0, right=0]  長度=1
+步驟 2: "ab"cabcbb   [left=0, right=1]  長度=2
+步驟 3: "abc"abcbb   [left=0, right=2]  長度=3
+步驟 4: a"bca"bcbb   [left=1, right=3]  遇到重複'a'，left移至1，長度=3
+步驟 5: ab"cab"cbb   [left=2, right=4]  遇到重複'b'，left移至2，長度=3
+步驟 6: abc"abc"bb   [left=3, right=5]  遇到重複'c'，left移至3，長度=3
+...最長子字串長度為 3</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">程式碼實現</h2>
+            
+            <div class="language-tabs">
+                <button class="tab-btn active" onclick="showLanguage('python')">Python</button>
+                <button class="tab-btn" onclick="showLanguage('cpp')">C++</button>
+                <button class="tab-btn" onclick="showLanguage('java')">Java</button>
+            </div>
+
+            <div id="python" class="code-container active">
+                <pre><code class="language-python">class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        """
+        滑動視窗 + 雜湊表
+        時間複雜度: O(n)
+        空間複雜度: O(min(n, m))，m 是字符集大小
+        """
+        # 記錄字符最後出現的索引
+        char_index = {}
+        left = 0
+        max_length = 0
+        
+        # right 指標遍歷字串
+        for right, char in enumerate(s):
+            # 如果字符已在當前視窗中
+            if char in char_index and char_index[char] >= left:
+                # 移動 left 到重複字符的下一個位置
+                left = char_index[char] + 1
+            
+            # 更新字符的索引
+            char_index[char] = right
+            
+            # 更新最大長度
+            max_length = max(max_length, right - left + 1)
+        
+        return max_length</code></pre>
+            </div>
+
+            <div id="cpp" class="code-container">
+                <pre><code class="language-cpp">#include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;algorithm&gt;
+
+class Solution {
+public:
+    /**
+     * 滑動視窗 + 雜湊表
+     * 時間複雜度: O(n)
+     * 空間複雜度: O(min(n, m))
+     */
+    int lengthOfLongestSubstring(std::string s) {
+        // 記錄字符最後出現的索引
+        std::unordered_map&lt;char, int&gt; charIndex;
+        int left = 0;
+        int maxLength = 0;
+        
+        // right 指標遍歷字串
+        for (int right = 0; right < s.length(); right++) {
+            char c = s[right];
+            
+            // 如果字符已在當前視窗中
+            if (charIndex.find(c) != charIndex.end() && 
+                charIndex[c] >= left) {
+                // 移動 left 到重複字符的下一個位置
+                left = charIndex[c] + 1;
+            }
+            
+            // 更新字符的索引
+            charIndex[c] = right;
+            
+            // 更新最大長度
+            maxLength = std::max(maxLength, right - left + 1);
+        }
+        
+        return maxLength;
+    }
+};</code></pre>
+            </div>
+
+            <div id="java" class="code-container">
+                <pre><code class="language-java">import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    /**
+     * 滑動視窗 + 雜湊表
+     * 時間複雜度: O(n)
+     * 空間複雜度: O(min(n, m))
+     */
+    public int lengthOfLongestSubstring(String s) {
+        // 記錄字符最後出現的索引
+        Map&lt;Character, Integer&gt; charIndex = new HashMap&lt;&gt;();
+        int left = 0;
+        int maxLength = 0;
+        
+        // right 指標遍歷字串
+        for (int right = 0; right < s.length(); right++) {
+            char c = s.charAt(right);
+            
+            // 如果字符已在當前視窗中
+            if (charIndex.containsKey(c) && charIndex.get(c) >= left) {
+                // 移動 left 到重複字符的下一個位置
+                left = charIndex.get(c) + 1;
+            }
+            
+            // 更新字符的索引
+            charIndex.put(c, right);
+            
+            // 更新最大長度
+            maxLength = Math.max(maxLength, right - left + 1);
+        }
+        
+        return maxLength;
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">複雜度分析</h2>
+            <div class="complexity-box">
+                <div class="complexity-item">時間複雜度: O(n)</div>
+                <p style="color: #78716c; margin: 10px 0;">
+                    每個字符最多被訪問兩次（一次被 right 指標，一次被 left 指標），所以時間複雜度是 O(n)。
+                </p>
+                
+                <div class="complexity-item" style="margin-top: 20px;">空間複雜度: O(min(n, m))</div>
+                <p style="color: #78716c; margin: 10px 0;">
+                    雜湊表需要儲存字符和索引，最多儲存字符集大小 m（如 ASCII 128 或 Unicode）或字串長度 n 個字符。
+                </p>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">重點提示</h2>
+            <div class="complexity-box">
+                <ul>
+                    <li><strong>滑動視窗模式：</strong>這是解決子字串/子陣列問題的經典模式</li>
+                    <li><strong>關鍵判斷：</strong>需要檢查 char_index[char] >= left，確保字符在當前視窗內</li>
+                    <li><strong>視窗更新：</strong>遇到重複字符時，left 跳到重複字符的下一個位置</li>
+                    <li><strong>避免錯誤：</strong>不要忘記更新字符的索引（每次都要更新）</li>
+                    <li><strong>優化技巧：</strong>可以使用陣列代替雜湊表（如果字符集已知且較小）</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        hljs.highlightAll();
+        
+        function showLanguage(lang) {
+            document.querySelectorAll('.code-container').forEach(container => {
+                container.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(lang).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
